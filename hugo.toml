@@ -1,0 +1,16 @@
+baseURL = 'https://chqx520.github.io/'
+title = 'chqx520'
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+timeZone = 'Asia/Shanghai'
+[outputs]
+home = ['HTML','RSS','JSON']
+[markup.highlight]
+style = 'github-dark'
+[markup.tableOfContents]
+endLevel = 4
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['$$','$$'], ['\[','\]']]
+inline = [['$','$'], ['\(','\)']]

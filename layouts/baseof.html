@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+<link rel="icon" href="/icon.svg"><link rel="alternate" type="application/rss+xml" href="/index.xml">
+<script>document.documentElement.dataset.mode=localStorage.mode||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="/style.css"><script defer src="/blog.js"></script></head>
+<body><header><a class="logo" href="/"><img width="32" height="32" src="/icon.svg" alt="">chqx520</a>
+<nav><a href="/">文章</a><a href="/categories/">分类</a><a href="/tags/">标签</a>
+<button id="find" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+<button id="theme" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button></nav></header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer>© {{ now.Year }} chqx520 <a href="/index.xml">RSS ↗</a><a href="https://github.com/chqx520">GitHub ↗</a></footer>
+<dialog><form method="dialog"><input type="search" placeholder="搜索标题、正文或标签" aria-label="关键词" autofocus><button>关闭</button></form><section id="results"></section></dialog>
+</body></html>

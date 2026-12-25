@@ -1,0 +1,2 @@
+{{ $options := dict "displayMode" (eq .Type "block") }}
+{{ with try (transform.ToMath .Inner $options) }}{{ if .Err }}<code>{{ $.Inner }}</code>{{ else }}{{ .Value }}{{ end }}{{ end }}

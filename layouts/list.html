@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ if .IsHome }}<div class="intro"><small>CHQX520 / NOTES</small><h1>技术笔记</h1><p>计算机学习笔记、CTF 题解与个人项目记录。</p></div>
+{{ else }}<h1>{{ if eq .Kind "taxonomy" }}{{ if eq .Data.Plural "tags" }}标签{{ else }}分类{{ end }}{{ else if .IsSection }}文章{{ else }}{{ .Title }}{{ end }}</h1>{{ end }}
+{{ if eq .Kind "taxonomy" }}<div class="chips">{{ range .Pages.ByTitle }}<a href="{{ .RelPermalink }}">{{ .Title }} · {{ len .Pages }}</a>{{ end }}</div>
+{{ else }}
+{{ $pages := .RegularPages }}{{ if .IsHome }}{{ $pages = site.RegularPages }}{{ end }}
+<div class="bar">文章归档 <span>{{ len $pages }} 篇</span></div>
+{{ range $pages.ByDate.Reverse }}<div class="row"><time>{{ .Date.Format "2006.01.02" }}</time><div><a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>{{ range .GetTerms "categories" }}<a class="cat" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>{{ end }}
+{{ end }}{{ end }}

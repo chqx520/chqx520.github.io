@@ -1,0 +1,7 @@
+{{ define "main" }}
+<a class="back" href="/">← 全部文章</a>
+<h1>{{ .Title }}</h1>
+<div class="meta">{{ .Date.Format "2006.01.02" }} {{ range .GetTerms "categories" }} · <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }} {{ range .GetTerms "tags" }} <a href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}</div>
+{{ if .Fragments.Headings }}<details open><summary>文章目录</summary>{{ .TableOfContents }}</details>{{ end }}
+<article>{{ .Content }}</article>
+{{ end }}
