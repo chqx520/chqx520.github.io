@@ -31,7 +31,7 @@ def lower_bound(a, target):
     return lo
 ```
 
-每一轮至少排除一半左右的元素。对于长度为 $n$ 的数组，最坏情况下的比较次数满足
+每一轮至少排除一半的候选元素。对于长度为 $n$ 的数组，最坏情况下的比较次数满足
 
 $$
 C(n) \leq \lceil \log_2(n+1) \rceil
@@ -48,3 +48,6 @@ assert lower_bound([], 3) == 0
 ```
 
 返回值可能等于数组长度。要判断目标值是否存在，先检查下标是否越界，再读取元素。
+
+
+`i = lower_bound(a, target)` 之后，可以用 `i < len(a) and a[i] == target` 判断。Python 的短路求值会在下标越界时跳过右侧的比较。
